@@ -8,11 +8,12 @@ MaintainerPilot helps maintainers understand repository health without handing c
 
 ## Features
 
-- Fetch public issues and pull requests using GitHub's public REST API.
+- Fetch public issues and, optionally, open pull requests using GitHub's public REST API.
 - Classify issues into bug, feature request, documentation, question, or other.
 - Flag incomplete bug reports (missing reproduction steps, expected/actual behavior, or environment).
 - Prioritize reports using transparent, explainable rules.
 - Generate a Markdown report suitable for maintainers and project meetings.
+- Check pull-request readiness: draft status, missing descriptions, unrequested reviewers, and inactivity.
 - Work without an API key for public repositories; optionally use `GITHUB_TOKEN` to increase API limits.
 - Local-first: repository data is processed on your machine.
 
@@ -55,13 +56,14 @@ MEDIUM    feature        #1235 - Add a configuration option
 LOW       documentation  #1236 - Clarify installation guide
 ```
 
-The actual report includes links, classification reasons, and missing-information checks.
+The actual report includes links, classification reasons, and missing-information checks. Add `--include-prs` to append the pull-request checklist.
 
 ## Commands
 
 - `maintainer-pilot analyze OWNER/REPO`: analyze open issues and write a report.
 - `maintainer-pilot analyze OWNER/REPO --limit 50`: control the maximum number of issues.
 - `maintainer-pilot analyze OWNER/REPO --output triage.md`: choose the report path.
+- `maintainer-pilot analyze OWNER/REPO --include-prs`: include a pull-request readiness checklist.
 
 ## Responsible use
 
@@ -84,7 +86,7 @@ Contributions are welcome. Please open an issue to discuss substantial changes b
 
 - [ ] Configurable project-specific triage rules
 - [ ] Duplicate-issue similarity suggestions
-- [ ] Pull request review-readiness checklist
+- [x] Pull request review-readiness checklist
 - [ ] Export formats beyond Markdown
 - [ ] Additional language support
 
