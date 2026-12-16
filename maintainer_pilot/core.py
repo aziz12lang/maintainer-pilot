@@ -97,8 +97,8 @@ def triage_issue(issue: dict[str, Any]) -> TriageItem:
         priority = "HIGH"
         reasons_list.append("An explicit high/critical/security label is present.")
     elif category == "bug":
-        priority = "HIGH" if len(missing) == 0 else "MEDIUM"
-        reasons_list.append("Bug priority is based on report completeness, not inferred severity.")
+        priority = "MEDIUM"
+        reasons_list.append("Bug reports receive medium review priority by default; severity requires maintainer assessment.")
     elif category in {"feature", "documentation"}:
         priority = "MEDIUM"
     else:
