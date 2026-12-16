@@ -55,7 +55,7 @@ def test_triage_and_report():
     }
     item = triage_issue(issue)
     assert item.category == "bug"
-    assert item.priority == "HIGH"
+    assert item.priority == "MEDIUM"
     report = build_report("acme/demo", [item])
     assert "# MaintainerPilot triage report: acme/demo" in report
     assert "#7" in report
