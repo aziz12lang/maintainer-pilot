@@ -1,0 +1,30 @@
+name: Public repository smoke test
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "23 8 * * 1"
+
+permissions:
+  contents: read
+
+jobs:
+  smoke-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install MaintainerPilot
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install .
+      - name: Analyze a real public repository
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          maintainer-pilot analyze psf/requests --limit 10 --include-prs --output smoke-report.md
+          test -s smoke-report.md
+          grep -q "Pull request readiness" smoke-report.md
+          echo "Smoke test generated a non-empty issue and pull-request report."
