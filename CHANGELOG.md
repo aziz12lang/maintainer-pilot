@@ -18,3 +18,10 @@ All notable changes to MaintainerPilot are documented here.
 - This is an early development release.
 - Classification is heuristic and may be incorrect.
 - No repository writes or automated moderation are performed.
+
+
+## Unreleased
+
+- Add optional open pull-request readiness checks for draft status, missing descriptions, reviewer requests, and inactivity.
+- Add automated tests for pull-request checks.
+- Handle GitHub HTTP request failures cleanly in the CLI.
