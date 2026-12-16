@@ -65,6 +65,10 @@ The actual report includes links, classification reasons, and missing-informatio
 - `maintainer-pilot analyze OWNER/REPO --output triage.md`: choose the report path.
 - `maintainer-pilot analyze OWNER/REPO --include-prs`: include a pull-request readiness checklist.
 
+## Triage methodology
+
+The category and priority rules are documented in [the triage methodology](docs/triage-methodology.md).
+
 ## Responsible use
 
 - Results are heuristic suggestions, not authoritative decisions.
@@ -87,6 +91,7 @@ Contributions are welcome. Please open an issue to discuss substantial changes b
 - [ ] Configurable project-specific triage rules
 - [ ] Duplicate-issue similarity suggestions
 - [x] Pull request review-readiness checklist
+- [x] Scheduled smoke test against a real public repository
 - [ ] Export formats beyond Markdown
 - [ ] Additional language support
 
