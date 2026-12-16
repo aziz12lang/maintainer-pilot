@@ -31,3 +31,9 @@ jobs:
           test -s smoke-report.md
           grep -q "Pull request readiness" smoke-report.md
           echo "Smoke test generated a non-empty issue and pull-request report."
+      - name: Upload smoke report
+        uses: actions/upload-artifact@v4
+        with:
+          name: public-repository-smoke-report
+          path: smoke-report.md
+          retention-days: 14
