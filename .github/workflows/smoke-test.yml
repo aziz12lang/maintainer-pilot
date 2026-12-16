@@ -1,6 +1,9 @@
 name: Public repository smoke test
 
 on:
+  push:
+    paths:
+      - '.github/workflows/smoke-test.yml'
   workflow_dispatch:
   schedule:
     - cron: "23 8 * * 1"
